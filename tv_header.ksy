@@ -19,23 +19,23 @@ seq:
     type: u4
   - id: footer_size
     type: u4
-  - id: unknown1
+  - id: reserved
     type: u4
-  - id: unknown2
+  - id: service_status
     type: u4
   - id: unknown3
     type: u4
   - id: unknown4
     type: u4
-  - id: unknown5
+  - id: retry_interval
     type: u4
-  - id: unknown6
+  - id: upload_interval_mins
     type: u4
   - id: unknown7
     type: u4
   - id: unknown8
     type: u4
-  - id: unknown9
+  - id: interval_hours
     type: u4
   - id: header_size
     type: u4
@@ -67,10 +67,9 @@ seq:
     type: u4
   - id: bilingual_table_offset
     type: u4
-  - id: number_of_unknown_tables
+  - id: number_of_subtitle_tables
     type: u4
-    doc: Despite being named unknown, it points to a text that translates to "subtitle"
-  - id: unknown_table_offset
+  - id: subtitle_table_offset
     type: u4
   - id: number_of_copyright_tables
     type: u4
@@ -122,11 +121,11 @@ instances:
     repeat: expr
     repeat-expr: number_of_bilingual_tables
     
-  unknown_table:
-    pos: unknown_table_offset + 32
-    type: unknown_table
+  subtitle_table:
+    pos: subtitle_table_offset + 32
+    type: subtitle_table
     repeat: expr
-    repeat-expr: number_of_unknown_tables
+    repeat-expr: number_of_subtitle_tables
     
 types:
   pointer_table:
@@ -208,16 +207,18 @@ types:
       - id: text_offset
         type: u4
       - id: id
-        type: u2
-      - id: padding
-        type: u2
+        type: u1
+      - id: reserved
+        size: 3
         
   resolution_type_table:  
     seq:
       - id: text_offset
         type: u4
       - id: id
-        type: u4
+        type: u1
+      - id: reserved
+        size: 3
         
   bilingual_table:
     seq:
@@ -225,16 +226,16 @@ types:
         type: u4
       - id: id
         type: u1
-      - id: padding
+      - id: reserved
         size: 3
         
-  unknown_table:
+  subtitle_table:
     seq:
       - id: text_offset
         type: u4
       - id: id
         type: u1
-      - id: padding
+      - id: reserved
         size: 3
     
 enums:
